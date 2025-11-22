@@ -1,0 +1,33 @@
+#include<stdio.h>
+#include<time.h>
+
+int main()
+{
+	time_t now;
+	time(&now);
+
+	struct tm* local = localtime(&now);
+	struct tm begin = { 0 };
+	begin.tm_year = 125;
+	begin.tm_mon = 10;
+	begin.tm_mday = 14;
+	begin.tm_isdst = 0;
+
+	time_t beginn = mktime(&begin);
+
+	double seconddiff = difftime(now, beginn);
+	int daypass = (int)(seconddiff / (60 * 60 * 24));
+
+	int round = daypass % 12;
+
+	if (round >= 0 && round <= 2)
+		printf("① 床值日\n");
+	if (round >= 3 && round <= 5)
+		printf("② 床值日\n");
+	if (round >= 6 && round <= 8)
+		printf("③ 床值日\n");
+	if (round >= 9 && round <= 11)
+		printf("④ 床值日\n");
+
+	return 0;
+}
